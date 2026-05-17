@@ -1,22 +1,22 @@
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
-
-ROOT = Path(__file__).resolve().parents[1]
-ENV_PATH = ROOT / ".env"
-
-load_dotenv(ENV_PATH)
+from env import Settings, get_settings
 
 
 def get_env(name: str, default: str | None = None) -> str:
-    value = os.getenv(name, default)
-    if value is None:
-        raise ValueError(f"Missing required environment variable: {name}")
-    return value
+    return get_settings().get(name, default)
 
 
 def get_database_url() -> str:
-    return get_env("DATABASE_URL")
+    settings = get_settings()
+    if settings.database_url:
+        return settings.database_url
+
+    return (
+        "postgresql+psycopg://"
+        f"{settings.postgres_user}:{settings.postgres_password}"
+        f"@{settings.postgres_host}:{settings.postgres_port}/{settings.postgres_db}"
+    )
+
+
+__all__ = ["Settings", "get_database_url", "get_env", "get_settings"]
