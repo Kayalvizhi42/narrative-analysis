@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: narrative-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: narrative
+      POSTGRES_USER: narrative
+      POSTGRES_PASSWORD: narrative
+    ports:
+      - "5432:5432"
+    volumes:
+      - narrative_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U narrative -d narrative"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  narrative_postgres_data:
+    driver: local

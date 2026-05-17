@@ -1,0 +1,27 @@
+[project]
+name = "narrative-analysis"
+version = "0.1.0"
+description = "Exploratory news narrative intelligence project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+spike = [
+  "fastapi==0.115.5",
+  "numpy==2.1.3",
+  "pgvector==0.3.6",
+  "psycopg[binary]==3.2.3",
+  "pytest==8.4.2",
+  "python-dotenv==1.0.1",
+  "qdrant-client==1.12.1",
+  "requests==2.32.3",
+  "sentence-transformers==3.3.1",
+  "sqlalchemy==2.0.36",
+  "uvicorn==0.32.0",
+  "youtube-transcript-api==0.6.2",
+  "yt-dlp>=2025.1.0",
+]
+
+[tool.uv]
+default-groups = ["spike"]
